@@ -69,8 +69,9 @@ function applyLayout(preference) {
   if (layoutToggle) {
     const currentLayout = preference || getAutomaticLayout();
 
-    layoutToggle.textContent =
-      currentLayout === 'mobile' ? 'Desktop view' : 'Mobile view';
+    layoutToggle.textContent = window.siteTranslate
+      ? window.siteTranslate(currentLayout === 'mobile' ? 'Desktop view' : 'Mobile view')
+      : (currentLayout === 'mobile' ? 'Desktop view' : 'Mobile view');
   }
 }
 
