@@ -702,6 +702,12 @@
       const open = wrapper.classList.toggle('open');
       trigger.setAttribute('aria-expanded', String(open));
     });
+    wrapper.addEventListener('mouseenter', () => {
+      if (!wrapper.classList.contains('selection-made')) {
+        wrapper.classList.add('open');
+        trigger.setAttribute('aria-expanded', 'true');
+      }
+    });
     wrapper.addEventListener('mouseleave', () => {
       wrapper.classList.remove('selection-made');
       wrapper.classList.remove('open');
