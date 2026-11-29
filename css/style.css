@@ -1018,6 +1018,10 @@ html[data-layout='mobile'] nav {
   z-index: 120;
 }
 .language-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
   min-height: 34px;
   padding: 6px 10px;
   border: 1px solid rgba(120, 145, 168, 0.7);
@@ -1029,6 +1033,16 @@ html[data-layout='mobile'] nav {
   font-weight: 700;
   cursor: pointer;
   white-space: nowrap;
+}
+.language-globe-icon {
+  width: 19px;
+  height: 19px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex: 0 0 auto;
 }
 .language-trigger:hover,
 .language-trigger:focus-visible {
