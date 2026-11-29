@@ -21,7 +21,7 @@ quizForm.addEventListener("submit", function (event) {
     !document.querySelector('input[name="q2"]:checked') ||
     !document.querySelector('input[name="q3"]:checked')
   ) {
-    alert("Please answer all three questions before checking your score.");
+    alert(window.siteTranslate ? window.siteTranslate("Please answer all three questions before checking your score.") : "Please answer all three questions before checking your score.");
     return;
   }
 
@@ -42,27 +42,26 @@ quizForm.addEventListener("submit", function (event) {
   }
 
   // Display a message based on the student's score.
+  var resultMessage;
   if (score === numberOfQuestions) {
-    quizResult.textContent =
-      "Excellent! You scored " + score + " out of " + numberOfQuestions + ".";
+    resultMessage = "Excellent! You scored {score} out of {total}.";
   } else if (score > 0) {
-    quizResult.textContent =
-      "You scored " +
-      score +
-      " out of " +
-      numberOfQuestions +
-      ". Review the pages and try again.";
+    resultMessage = "You scored {score} out of {total}. Review the pages and try again.";
   } else {
-    quizResult.textContent =
-      "You scored 0 out of " +
-      numberOfQuestions +
-      ". Try the quiz again after reviewing the website.";
+    resultMessage = "You scored 0 out of {total}. Try the quiz again after reviewing the website.";
   }
+
+  var translatedResult = window.siteTranslate
+    ? window.siteTranslate(resultMessage)
+    : resultMessage;
+  quizResult.textContent = translatedResult
+    .replace("{score}", score)
+    .replace("{total}", numberOfQuestions);
 });
 
 // Clear the score message when the reset button is used.
 quizForm.addEventListener("reset", function () {
-  quizResult.textContent = "Your score will appear here.";
+  quizResult.textContent = window.siteTranslate ? window.siteTranslate("Your score will appear here.") : "Your score will appear here.";
 });
 
 // Draw a process diagram using the HTML Canvas 2D drawing tools.
@@ -105,19 +104,20 @@ function drawEdgeDiagram() {
   context.font = "bold 17px Arial";
   context.textAlign = "center";
 
-  context.fillText("Devices", 85, 140);
+  var t = window.siteTranslate || function (text) { return text; };
+  context.fillText(t("Devices"), 85, 140);
   context.font = "14px Arial";
-  context.fillText("Sensors / cameras", 85, 165);
+  context.fillText(t("Sensors / cameras"), 85, 165);
 
   context.font = "bold 17px Arial";
-  context.fillText("Edge", 260, 140);
+  context.fillText(t("Edge"), 260, 140);
   context.font = "14px Arial";
-  context.fillText("Local processing", 260, 165);
+  context.fillText(t("Local processing"), 260, 165);
 
   context.font = "bold 17px Arial";
-  context.fillText("Cloud", 436, 140);
+  context.fillText(t("Cloud"), 436, 140);
   context.font = "14px Arial";
-  context.fillText("Storage / analysis", 436, 165);
+  context.fillText(t("Storage / analysis"), 436, 165);
 
   // Draw arrows between the boxes.
   context.strokeStyle = "#52677c";
@@ -131,13 +131,13 @@ function drawEdgeDiagram() {
   context.fillStyle = "#14243a";
   context.font = "bold 19px Arial";
 
-  context.fillText("A simplified edge computing system", 260, 43);
+  context.fillText(t("A simplified edge computing system"), 260, 43);
 
   context.font = "13px Arial";
   context.fillStyle = "#53647a";
 
   context.fillText(
-    "Some data is processed near where it is created.",
+    t("Some data is processed near where it is created."),
     260,
     245,
   );
@@ -173,6 +173,11 @@ function drawArrow(ctx, startX, startY, endX, endY) {
   ctx.closePath();
   ctx.fill();
 }
+
+// Redraw the Canvas diagram whenever the selected language changes.
+window.siteLanguageChanged = function () {
+  drawEdgeDiagram();
+};
 
 // Draw the diagram after the page elements have loaded.
 drawEdgeDiagram();
