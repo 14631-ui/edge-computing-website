@@ -447,7 +447,8 @@ th {
   border-radius: 13px;
 }
 
-.application-item img {
+.application-item img,
+.application-item svg {
   width: 100%;
   max-height: 175px;
   object-fit: contain;
@@ -602,7 +603,8 @@ code {
     grid-template-columns: 1fr;
   }
 
-  .application-item img {
+  .application-item img,
+.application-item svg {
     max-height: 190px;
   }
 
@@ -815,7 +817,8 @@ html[data-layout='mobile'] .application-item {
   grid-template-columns: 1fr;
 }
 
-html[data-layout='mobile'] .application-item img {
+html[data-layout='mobile'] .application-item img,
+.application-item svg {
   max-height: 190px;
 }
 
@@ -878,7 +881,8 @@ html[data-layout='mobile'] .theme-label {
     grid-template-columns: 230px 1fr;
   }
 
-  html[data-layout='desktop'] .application-item img {
+  html[data-layout='desktop'] .application-item img,
+.application-item svg {
     max-height: 175px;
   }
 
