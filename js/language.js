@@ -610,7 +610,7 @@
     { code: 'ja', label: '🇯🇵 JA', name: '日本語' }
   ];
   const storageKey = 'siteLanguage';
-  const normalize = value => value.replace(/\\s+/g, ' ').trim();
+  const normalize = value => value.replace(/\s+/g, ' ').trim();
   const textNodes = [];
   const attributeNodes = [];
   let currentLanguage = localStorage.getItem(storageKey) || 'en';
@@ -640,8 +640,8 @@
     currentLanguage = language;
     localStorage.setItem(storageKey, language);
     textNodes.forEach(({ node, original, key }) => {
-      const leading = (original.match(/^\\s*/) || [''])[0];
-      const trailing = (original.match(/\\s*$/) || [''])[0];
+      const leading = (original.match(/^\s*/) || [''])[0];
+      const trailing = (original.match(/\s*$/) || [''])[0];
       node.nodeValue = leading + translated(key) + trailing;
     });
     attributeNodes.forEach(({ element, attribute, original }) => {
@@ -660,7 +660,8 @@
     document.querySelectorAll('.language-option').forEach(option => {
       option.setAttribute('aria-checked', String(option.dataset.language === language));
     });
-    document.title = translated(document.title.replace(/^.*?\|\s*/, 'Edge Computing | '));
+    const titleKey = document.querySelector('title')?.textContent;
+    if (titleKey) document.title = translated(titleKey);
     if (typeof window.siteLanguageChanged === 'function') window.siteLanguageChanged(language);
   }
 
