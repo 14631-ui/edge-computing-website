@@ -659,6 +659,84 @@
   translations.zh["— original factory-sensor illustration."] = "— 原创工厂传感器插图。";
   translations.ja["— original factory-sensor illustration."] = "— 工場センサーのオリジナルイラスト。";
 
+
+  // Text used inside the original SVG illustrations. These are translated after
+  // the SVG files are inlined so their labels participate in the normal language switch.
+  const svgTranslations = {
+    fr: {
+      "Edge computing network diagram": "Schéma du réseau informatique en périphérie",
+      "Devices send data to a nearby edge computer, which communicates with cloud services.": "Les appareils envoient des données à un ordinateur périphérique proche, qui communique avec des services infonuagiques.",
+      "Devices": "Appareils", "Sensors / cameras": "Capteurs / caméras",
+      "Edge computer": "Ordinateur périphérique", "Nearby processing": "Traitement à proximité",
+      "Cloud": "Nuage", "Storage / analysis": "Stockage / analyse",
+      "A simplified edge computing system": "Un système simplifié d’informatique en périphérie",
+      "Connected devices illustration": "Illustration d’appareils connectés",
+      "A central local network connects a phone, sensor, and computer.": "Un réseau local central relie un téléphone, un capteur et un ordinateur.",
+      "Phone": "Téléphone", "Sensor": "Capteur", "Local network": "Réseau local",
+      "Connected vehicle illustration": "Illustration d’un véhicule connecté",
+      "A car with sensor signals above it.": "Une voiture avec des signaux de capteurs au-dessus.",
+      "Local sensor processing": "Traitement local des capteurs",
+      "Factory sensor illustration": "Illustration de capteurs d’usine",
+      "A factory with connected machines and a sensor signal.": "Une usine avec des machines connectées et un signal de capteur.",
+      "Machines monitored by local computers": "Machines surveillées par des ordinateurs locaux"
+    },
+    es: {
+      "Edge computing network diagram": "Diagrama de red de computación perimetral",
+      "Devices send data to a nearby edge computer, which communicates with cloud services.": "Los dispositivos envían datos a un ordenador perimetral cercano, que se comunica con servicios en la nube.",
+      "Devices": "Dispositivos", "Sensors / cameras": "Sensores / cámaras",
+      "Edge computer": "Ordenador perimetral", "Nearby processing": "Procesamiento cercano",
+      "Cloud": "Nube", "Storage / analysis": "Almacenamiento / análisis",
+      "A simplified edge computing system": "Un sistema simplificado de computación perimetral",
+      "Connected devices illustration": "Ilustración de dispositivos conectados",
+      "A central local network connects a phone, sensor, and computer.": "Una red local central conecta un teléfono, un sensor y un ordenador.",
+      "Phone": "Teléfono", "Sensor": "Sensor", "Local network": "Red local",
+      "Connected vehicle illustration": "Ilustración de un vehículo conectado",
+      "A car with sensor signals above it.": "Un coche con señales de sensores encima.",
+      "Local sensor processing": "Procesamiento local de sensores",
+      "Factory sensor illustration": "Ilustración de sensores de fábrica",
+      "A factory with connected machines and a sensor signal.": "Una fábrica con máquinas conectadas y una señal de sensor.",
+      "Machines monitored by local computers": "Máquinas supervisadas por ordenadores locales"
+    },
+    zh: {
+      "Edge computing network diagram": "边缘计算网络示意图",
+      "Devices send data to a nearby edge computer, which communicates with cloud services.": "设备将数据发送到附近的边缘计算机，该计算机与云服务通信。",
+      "Devices": "设备", "Sensors / cameras": "传感器 / 摄像头",
+      "Edge computer": "边缘计算机", "Nearby processing": "就近处理",
+      "Cloud": "云端", "Storage / analysis": "存储 / 分析",
+      "A simplified edge computing system": "简化的边缘计算系统",
+      "Connected devices illustration": "联网设备插图",
+      "A central local network connects a phone, sensor, and computer.": "一个中央本地网络连接手机、传感器和计算机。",
+      "Phone": "手机", "Sensor": "传感器", "Local network": "本地网络",
+      "Connected vehicle illustration": "联网汽车插图",
+      "A car with sensor signals above it.": "上方带有传感器信号的汽车。",
+      "Local sensor processing": "传感器本地处理",
+      "Factory sensor illustration": "工厂传感器插图",
+      "A factory with connected machines and a sensor signal.": "一座配有联网机器和传感器信号的工厂。",
+      "Machines monitored by local computers": "由本地计算机监控的机器"
+    },
+    ja: {
+      "Edge computing network diagram": "エッジコンピューティングのネットワーク図",
+      "Devices send data to a nearby edge computer, which communicates with cloud services.": "デバイスは近くのエッジコンピューターにデータを送り、そのコンピューターがクラウドサービスと通信します。",
+      "Devices": "デバイス", "Sensors / cameras": "センサー / カメラ",
+      "Edge computer": "エッジコンピューター", "Nearby processing": "近くでの処理",
+      "Cloud": "クラウド", "Storage / analysis": "保存 / 分析",
+      "A simplified edge computing system": "エッジコンピューティングの簡略システム",
+      "Connected devices illustration": "接続デバイスのイラスト",
+      "A central local network connects a phone, sensor, and computer.": "中央のローカルネットワークが電話、センサー、コンピューターを接続します。",
+      "Phone": "電話", "Sensor": "センサー", "Local network": "ローカルネットワーク",
+      "Connected vehicle illustration": "コネクテッドカーのイラスト",
+      "A car with sensor signals above it.": "上部にセンサー信号がある車。",
+      "Local sensor processing": "センサーのローカル処理",
+      "Factory sensor illustration": "工場センサーのイラスト",
+      "A factory with connected machines and a sensor signal.": "接続された機械とセンサー信号がある工場。",
+      "Machines monitored by local computers": "ローカルコンピューターで監視される機械"
+    }
+  };
+
+  Object.entries(svgTranslations).forEach(([language, entries]) => {
+    Object.assign(translations[language], entries);
+  });
+
   // Language codes, dropdown labels, and accessible language names.
   const languages = [
     { code: 'en', label: '🇬🇧 EN', name: 'English' },
@@ -789,8 +867,47 @@
     nav.insertBefore(wrapper, nav.querySelector('.theme-controls'));
   }
 
+  // Inline the four local SVG illustrations so their internal labels can use the same
+  // translation dictionary as the rest of the page. Failed requests leave the image intact.
+  async function inlineSvgIllustrations() {
+    const allowed = new Set([
+      'edge-network.svg',
+      'connected-devices.svg',
+      'connected-car.svg',
+      'factory-sensors.svg'
+    ]);
+    const images = Array.from(document.querySelectorAll('img[src]')).filter(image => {
+      const filename = image.getAttribute('src').split('/').pop().split('?')[0];
+      return allowed.has(filename);
+    });
+    await Promise.all(images.map(async image => {
+      try {
+        const response = await fetch(image.getAttribute('src'));
+        if (!response.ok) return;
+        const source = await response.text();
+        const parsed = new DOMParser().parseFromString(source, 'image/svg+xml');
+        const sourceSvg = parsed.documentElement;
+        if (sourceSvg.localName !== 'svg' || parsed.querySelector('parsererror')) return;
+        const svg = document.importNode(sourceSvg, true);
+        if (image.className) svg.setAttribute('class', image.className);
+        if (image.id) svg.id = image.id;
+        if (image.getAttribute('style')) svg.setAttribute('style', image.getAttribute('style'));
+        svg.setAttribute('role', 'img');
+        if (image.getAttribute('alt')) svg.setAttribute('aria-label', image.getAttribute('alt'));
+        svg.style.display = 'block';
+        svg.style.width = '100%';
+        svg.style.height = 'auto';
+        svg.style.maxWidth = '100%';
+        image.replaceWith(svg);
+      } catch (error) {
+        // Keep the original image if the SVG cannot be loaded or parsed.
+      }
+    }));
+  }
+
   // Set up the page after its content is available, then apply the saved language.
-  function init() {
+  async function init() {
+    await inlineSvgIllustrations();
     collectOriginals();
     buildSelector();
     window.siteTranslate = translated;
