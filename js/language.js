@@ -660,7 +660,7 @@
     const active = languages.find(item => item.code === language);
     const trigger = document.getElementById('language-trigger');
     if (trigger) {
-      trigger.textContent = '🌐 ' + active.code.toUpperCase();
+      trigger.innerHTML = '<svg class="language-globe-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"></path></svg><span>' + active.code.toUpperCase() + '</span>';
       const languagePrefix = ({ fr: 'Langue', es: 'Idioma', zh: '语言', ja: '言語' })[language] || 'Language';
       trigger.setAttribute('aria-label', languagePrefix + ': ' + active.name);
       trigger.setAttribute('title', active.name);
@@ -679,7 +679,7 @@
     if (!nav) return;
     const wrapper = document.createElement('div');
     wrapper.className = 'language-selector';
-    wrapper.innerHTML = '<button type="button" id="language-trigger" class="language-trigger" aria-haspopup="true" aria-expanded="false">🌐 EN</button><div class="language-menu" id="language-menu" role="group" aria-label="Choose language"></div>';
+    wrapper.innerHTML = '<button type="button" id="language-trigger" class="language-trigger" aria-haspopup="true" aria-expanded="false"><svg class="language-globe-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"></path></svg><span>EN</span></button><div class="language-menu" id="language-menu" role="group" aria-label="Choose language"></div>';
     const menu = wrapper.querySelector('.language-menu');
     menu.setAttribute('aria-label', translated('Choose language'));
     languages.forEach(language => {
@@ -687,7 +687,7 @@
       option.type = 'button';
       option.className = 'language-option';
       option.dataset.language = language.code;
-      option.textContent = language.label + '  ' + language.name;
+      option.textContent = language.label;
       option.addEventListener('click', () => {
         applyLanguage(language.code);
         wrapper.classList.remove('open');
