@@ -554,6 +554,14 @@
   translations.ja["Edge Computing | Applications"] = "エッジコンピューティング | 活用例";
   translations.ja["Edge Computing | Knowledge Check"] = "エッジコンピューティング | 理解度チェック";
   translations.ja["Edge Computing | Sources"] = "エッジコンピューティング | 参考資料";
+  translations.fr["Video: IBM Technology — What is edge computing?"] = "Vidéo : IBM Technology — Qu’est-ce que l’informatique en périphérie ?";
+  translations.es["Video: IBM Technology — What is edge computing?"] = "Vídeo: IBM Technology — ¿Qué es la computación perimetral?";
+  translations.zh["Video: IBM Technology — What is edge computing?"] = "视频：IBM Technology — 什么是边缘计算？";
+  translations.ja["Video: IBM Technology — What is edge computing?"] = "動画：IBM Technology — エッジコンピューティングとは？";
+  translations.fr["IBM Technology: What Is Edge Computing?"] = "IBM Technology : Qu’est-ce que l’informatique en périphérie ?";
+  translations.es["IBM Technology: What Is Edge Computing?"] = "IBM Technology: ¿Qué es la computación perimetral?";
+  translations.zh["IBM Technology: What Is Edge Computing?"] = "IBM Technology：什么是边缘计算？";
+  translations.ja["IBM Technology: What Is Edge Computing?"] = "IBM Technology：エッジコンピューティングとは？";
   translations.fr["Devices"] = "Appareils";
   translations.fr["Sensors / cameras"] = "Capteurs / caméras";
   translations.fr["Edge"] = "Périphérie";
