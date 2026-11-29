@@ -1055,8 +1055,9 @@ html[data-layout='mobile'] nav {
   top: 100%;
   right: 0;
   display: none;
-  min-width: 165px;
-  padding: 5px;
+  min-width: 0;
+  width: 100%;
+  padding: 3px;
   border: 1px solid #7891a8;
   border-radius: 8px;
   background: #ffffff;
