@@ -6,6 +6,7 @@ var correctAnswers = ["edge", "latency", "edge"];
 // Find the quiz form and result area in the HTML document.
 var quizForm = document.querySelector("#quiz-form");
 var quizResult = document.querySelector("#quiz-result");
+var lastQuizScore = null;
 
 // Listen for the form submission.
 quizForm.addEventListener("submit", function (event) {
@@ -41,8 +42,16 @@ quizForm.addEventListener("submit", function (event) {
     }
   }
 
-  // Display a message based on the student's score.
+  // Save and display the score in the currently selected language.
+  lastQuizScore = score;
+  displayQuizResult(lastQuizScore);
+});
+
+// Display the score using the current language.
+function displayQuizResult(score) {
+  var numberOfQuestions = correctAnswers.length;
   var resultMessage;
+
   if (score === numberOfQuestions) {
     resultMessage = "Excellent! You scored {score} out of {total}.";
   } else if (score > 0) {
@@ -54,14 +63,18 @@ quizForm.addEventListener("submit", function (event) {
   var translatedResult = window.siteTranslate
     ? window.siteTranslate(resultMessage)
     : resultMessage;
+
   quizResult.textContent = translatedResult
     .replace("{score}", score)
     .replace("{total}", numberOfQuestions);
-});
+}
 
 // Clear the score message when the reset button is used.
 quizForm.addEventListener("reset", function () {
-  quizResult.textContent = window.siteTranslate ? window.siteTranslate("Your score will appear here.") : "Your score will appear here.";
+  lastQuizScore = null;
+  quizResult.textContent = window.siteTranslate
+    ? window.siteTranslate("Your score will appear here.")
+    : "Your score will appear here.";
 });
 
 // Draw a process diagram using the HTML Canvas 2D drawing tools.
@@ -177,6 +190,7 @@ function drawArrow(ctx, startX, startY, endX, endY) {
 // Redraw the Canvas diagram whenever the selected language changes.
 window.siteLanguageChanged = function () {
   drawEdgeDiagram();
+  if (lastQuizScore !== null) displayQuizResult(lastQuizScore);
 };
 
 // Draw the diagram after the page elements have loaded.
