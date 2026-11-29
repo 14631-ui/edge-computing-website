@@ -1047,14 +1047,8 @@ html[data-layout='mobile'] nav {
   background: #ffffff;
   box-shadow: 0 8px 22px rgba(0, 0, 0, 0.2);
 }
-.language-selector.open .language-menu,
-.language-selector:hover .language-menu,
-.language-selector:focus-within .language-menu {
+.language-selector.open .language-menu {
   display: grid;
-}
-.language-selector.selection-made:hover .language-menu,
-.language-selector.selection-made:focus-within .language-menu {
-  display: none;
 }
 .language-option {
   width: 100%;
