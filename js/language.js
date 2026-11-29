@@ -691,16 +691,19 @@
       option.addEventListener('click', () => {
         applyLanguage(language.code);
         wrapper.classList.remove('open');
+        wrapper.classList.add('selection-made');
         wrapper.querySelector('#language-trigger').setAttribute('aria-expanded', 'false');
       });
       menu.appendChild(option);
     });
     const trigger = wrapper.querySelector('#language-trigger');
     trigger.addEventListener('click', () => {
+      wrapper.classList.remove('selection-made');
       const open = wrapper.classList.toggle('open');
       trigger.setAttribute('aria-expanded', String(open));
     });
     wrapper.addEventListener('mouseleave', () => {
+      wrapper.classList.remove('selection-made');
       wrapper.classList.remove('open');
       trigger.setAttribute('aria-expanded', 'false');
     });
