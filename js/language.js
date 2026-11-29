@@ -610,6 +610,7 @@
     { code: 'ja', label: '🇯🇵 JA', name: '日本語' }
   ];
   const storageKey = 'siteLanguage';
+  const originalTitle = document.title;
   const normalize = value => value.replace(/\s+/g, ' ').trim();
   const textNodes = [];
   const attributeNodes = [];
@@ -652,7 +653,8 @@
     const trigger = document.getElementById('language-trigger');
     if (trigger) {
       trigger.textContent = '🌐 ' + active.code.toUpperCase();
-      trigger.setAttribute('aria-label', 'Language: ' + active.name);
+      const languagePrefix = ({ fr: 'Langue', es: 'Idioma', zh: '语言', ja: '言語' })[language] || 'Language';
+      trigger.setAttribute('aria-label', languagePrefix + ': ' + active.name);
       trigger.setAttribute('title', active.name);
     }
     const menu = document.getElementById('language-menu');
@@ -660,8 +662,7 @@
     document.querySelectorAll('.language-option').forEach(option => {
       option.setAttribute('aria-checked', String(option.dataset.language === language));
     });
-    const titleKey = document.querySelector('title')?.textContent;
-    if (titleKey) document.title = translated(titleKey);
+    document.title = translated(originalTitle);
     if (typeof window.siteLanguageChanged === 'function') window.siteLanguageChanged(language);
   }
 
