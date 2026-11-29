@@ -139,7 +139,9 @@ if (loadVideoButton) {
 
     iframe.src = 'https://www.youtube.com/embed/cEOUeItHDdo?autoplay=1&controls=1&rel=0';
 
-    iframe.title = 'IBM Technology: What Is Edge Computing?';
+    iframe.title = window.siteTranslate
+      ? window.siteTranslate('IBM Technology: What Is Edge Computing?')
+      : 'IBM Technology: What Is Edge Computing?';
     iframe.width = '560';
     iframe.height = '315';
 
