@@ -636,6 +636,29 @@
   translations.zh["original factory-sensor illustration."] = "原创工厂传感器插图。";
   translations.ja["original factory-sensor illustration."] = "工場センサーのオリジナルイラスト。";
 
+
+  // Match the complete text nodes as they appear after the inline links and code labels.
+  translations.fr[", 1 Oct. 2019."] = ", 1 oct. 2019.";
+  translations.es[", 1 Oct. 2019."] = ", 1 oct. 2019.";
+  translations.zh[", 1 Oct. 2019."] = "，2019年10月1日。";
+  translations.ja[", 1 Oct. 2019."] = "、2019年10月1日。";
+  translations.fr["— original edge/cloud network diagram."] = "— schéma original du réseau périphérie/nuage.";
+  translations.es["— original edge/cloud network diagram."] = "— diagrama original de la red de perímetro/nube.";
+  translations.zh["— original edge/cloud network diagram."] = "— 原创边缘/云网络示意图。";
+  translations.ja["— original edge/cloud network diagram."] = "— エッジ／クラウドネットワークのオリジナル図。";
+  translations.fr["— original connected-device illustration."] = "— illustration originale d’appareils connectés.";
+  translations.es["— original connected-device illustration."] = "— ilustración original de dispositivos conectados.";
+  translations.zh["— original connected-device illustration."] = "— 原创联网设备插图。";
+  translations.ja["— original connected-device illustration."] = "— 接続デバイスのオリジナルイラスト。";
+  translations.fr["— original connected-vehicle illustration."] = "— illustration originale d’un véhicule connecté.";
+  translations.es["— original connected-vehicle illustration."] = "— ilustración original de un vehículo conectado.";
+  translations.zh["— original connected-vehicle illustration."] = "— 原创联网汽车插图。";
+  translations.ja["— original connected-vehicle illustration."] = "— コネクテッドカーのオリジナルイラスト。";
+  translations.fr["— original factory-sensor illustration."] = "— illustration originale de capteurs d’usine.";
+  translations.es["— original factory-sensor illustration."] = "— ilustración original de sensores de fábrica.";
+  translations.zh["— original factory-sensor illustration."] = "— 原创工厂传感器插图。";
+  translations.ja["— original factory-sensor illustration."] = "— 工場センサーのオリジナルイラスト。";
+
   // Language codes, dropdown labels, and accessible language names.
   const languages = [
     { code: 'en', label: '🇬🇧 EN', name: 'English' },
