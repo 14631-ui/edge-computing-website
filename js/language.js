@@ -679,6 +679,18 @@
       option.setAttribute('aria-checked', String(option.dataset.language === language));
     });
     document.title = translated(originalTitle);
+
+    // The layout script updates this link with textContent, which replaces its original text node.
+    // Update it directly whenever the language changes so it never remains in the previous language.
+    const layoutToggle = document.getElementById('layout-toggle');
+    if (layoutToggle) {
+      const savedLayout = localStorage.getItem('layoutPreference');
+      const activeLayout = savedLayout === 'mobile' || savedLayout === 'desktop'
+        ? savedLayout
+        : (window.matchMedia('(max-width: 760px)').matches ? 'mobile' : 'desktop');
+      layoutToggle.textContent = translated(activeLayout === 'mobile' ? 'Desktop view' : 'Mobile view', language);
+    }
+
     if (typeof window.siteLanguageChanged === 'function') window.siteLanguageChanged(language);
   }
 
