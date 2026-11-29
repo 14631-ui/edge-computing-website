@@ -1037,7 +1037,7 @@ html[data-layout='mobile'] nav {
 }
 .language-menu {
   position: absolute;
-  top: calc(100% + 7px);
+  top: 100%;
   right: 0;
   display: none;
   min-width: 165px;
