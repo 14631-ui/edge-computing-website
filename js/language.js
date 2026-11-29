@@ -530,6 +530,78 @@
     "Original illustration of connected sensors and devices": "接続されたセンサーと機器のオリジナルイラスト"
   }
 };
+  translations.fr["Choose language"] = "Choisir la langue";
+  translations.es["Choose language"] = "Elegir idioma";
+  translations.zh["Choose language"] = "选择语言";
+  translations.ja["Choose language"] = "言語を選択";
+  translations.fr["Edge Computing | Home"] = "Informatique en périphérie | Accueil";
+  translations.fr["Edge Computing | How It Works"] = "Informatique en périphérie | Fonctionnement";
+  translations.fr["Edge Computing | Applications"] = "Informatique en périphérie | Applications";
+  translations.fr["Edge Computing | Knowledge Check"] = "Informatique en périphérie | Test";
+  translations.fr["Edge Computing | Sources"] = "Informatique en périphérie | Sources";
+  translations.es["Edge Computing | Home"] = "Computación perimetral | Inicio";
+  translations.es["Edge Computing | How It Works"] = "Computación perimetral | Cómo funciona";
+  translations.es["Edge Computing | Applications"] = "Computación perimetral | Aplicaciones";
+  translations.es["Edge Computing | Knowledge Check"] = "Computación perimetral | Prueba";
+  translations.es["Edge Computing | Sources"] = "Computación perimetral | Fuentes";
+  translations.zh["Edge Computing | Home"] = "边缘计算 | 首页";
+  translations.zh["Edge Computing | How It Works"] = "边缘计算 | 工作原理";
+  translations.zh["Edge Computing | Applications"] = "边缘计算 | 应用";
+  translations.zh["Edge Computing | Knowledge Check"] = "边缘计算 | 知识测验";
+  translations.zh["Edge Computing | Sources"] = "边缘计算 | 资料来源";
+  translations.ja["Edge Computing | Home"] = "エッジコンピューティング | ホーム";
+  translations.ja["Edge Computing | How It Works"] = "エッジコンピューティング | 仕組み";
+  translations.ja["Edge Computing | Applications"] = "エッジコンピューティング | 活用例";
+  translations.ja["Edge Computing | Knowledge Check"] = "エッジコンピューティング | 理解度チェック";
+  translations.ja["Edge Computing | Sources"] = "エッジコンピューティング | 参考資料";
+  translations.fr["Devices"] = "Appareils";
+  translations.fr["Sensors / cameras"] = "Capteurs / caméras";
+  translations.fr["Edge"] = "Périphérie";
+  translations.fr["Local processing"] = "Traitement local";
+  translations.fr["Cloud"] = "Nuage";
+  translations.fr["Storage / analysis"] = "Stockage / analyse";
+  translations.fr["A simplified edge computing system"] = "Un système simplifié d’informatique en périphérie";
+  translations.fr["Some data is processed near where it is created."] = "Certaines données sont traitées près de leur source.";
+  translations.es["Devices"] = "Dispositivos";
+  translations.es["Sensors / cameras"] = "Sensores / cámaras";
+  translations.es["Edge"] = "Perímetro";
+  translations.es["Local processing"] = "Procesamiento local";
+  translations.es["Cloud"] = "Nube";
+  translations.es["Storage / analysis"] = "Almacenamiento / análisis";
+  translations.es["A simplified edge computing system"] = "Un sistema simplificado de computación perimetral";
+  translations.es["Some data is processed near where it is created."] = "Algunos datos se procesan cerca de donde se generan.";
+  translations.zh["Devices"] = "设备";
+  translations.zh["Sensors / cameras"] = "传感器 / 摄像头";
+  translations.zh["Edge"] = "边缘";
+  translations.zh["Local processing"] = "本地处理";
+  translations.zh["Cloud"] = "云端";
+  translations.zh["Storage / analysis"] = "存储 / 分析";
+  translations.zh["A simplified edge computing system"] = "简化的边缘计算系统";
+  translations.zh["Some data is processed near where it is created."] = "部分数据在产生位置附近进行处理。";
+  translations.ja["Devices"] = "機器";
+  translations.ja["Sensors / cameras"] = "センサー / カメラ";
+  translations.ja["Edge"] = "エッジ";
+  translations.ja["Local processing"] = "ローカル処理";
+  translations.ja["Cloud"] = "クラウド";
+  translations.ja["Storage / analysis"] = "保存 / 分析";
+  translations.ja["A simplified edge computing system"] = "エッジコンピューティングの簡略図";
+  translations.ja["Some data is processed near where it is created."] = "一部のデータは生成された場所の近くで処理されます。";
+  translations.fr["Please answer all three questions before checking your score."] = "Veuillez répondre aux trois questions avant de vérifier votre résultat.";
+  translations.es["Please answer all three questions before checking your score."] = "Responde las tres preguntas antes de comprobar tu puntuación.";
+  translations.zh["Please answer all three questions before checking your score."] = "请先回答全部三个问题，再查看得分。";
+  translations.ja["Please answer all three questions before checking your score."] = "得点を確認する前に、3つの質問すべてに回答してください。";
+  translations.fr["Excellent! You scored {score} out of {total}."] = "Excellent ! Vous avez obtenu {score} sur {total}.";
+  translations.es["Excellent! You scored {score} out of {total}."] = "¡Excelente! Has obtenido {score} de {total}.";
+  translations.zh["Excellent! You scored {score} out of {total}."] = "太棒了！你得了 {score}/{total} 分。";
+  translations.ja["Excellent! You scored {score} out of {total}."] = "すばらしい！{total}問中{score}問正解です。";
+  translations.fr["You scored {score} out of {total}. Review the pages and try again."] = "Vous avez obtenu {score} sur {total}. Consultez les pages et réessayez.";
+  translations.es["You scored {score} out of {total}. Review the pages and try again."] = "Has obtenido {score} de {total}. Repasa las páginas e inténtalo de nuevo.";
+  translations.zh["You scored {score} out of {total}. Review the pages and try again."] = "你得了 {score}/{total} 分。请复习网页后再试一次。";
+  translations.ja["You scored {score} out of {total}. Review the pages and try again."] = "{total}問中{score}問正解です。ページを復習して、もう一度試してください。";
+  translations.fr["You scored 0 out of {total}. Try the quiz again after reviewing the website."] = "Vous avez obtenu 0 sur {total}. Consultez le site et réessayez.";
+  translations.es["You scored 0 out of {total}. Try the quiz again after reviewing the website."] = "Has obtenido 0 de {total}. Repasa el sitio e inténtalo de nuevo.";
+  translations.zh["You scored 0 out of {total}. Try the quiz again after reviewing the website."] = "你得了 0/{total} 分。复习网站内容后再试一次。";
+  translations.ja["You scored 0 out of {total}. Try the quiz again after reviewing the website."] = "{total}問中0問正解です。サイトを復習して、もう一度試してください。";
   const languages = [
     { code: 'en', label: '🇬🇧 EN', name: 'English' },
     { code: 'fr', label: '🇫🇷 FR', name: 'Français' },
@@ -583,6 +655,8 @@
       trigger.setAttribute('aria-label', 'Language: ' + active.name);
       trigger.setAttribute('title', active.name);
     }
+    const menu = document.getElementById('language-menu');
+    if (menu) menu.setAttribute('aria-label', translated('Choose language'));
     document.querySelectorAll('.language-option').forEach(option => {
       option.setAttribute('aria-checked', String(option.dataset.language === language));
     });
@@ -597,6 +671,7 @@
     wrapper.className = 'language-selector';
     wrapper.innerHTML = '<button type="button" id="language-trigger" class="language-trigger" aria-haspopup="true" aria-expanded="false">🌐 EN</button><div class="language-menu" id="language-menu" role="group" aria-label="Choose language"></div>';
     const menu = wrapper.querySelector('.language-menu');
+    menu.setAttribute('aria-label', translated('Choose language'));
     languages.forEach(language => {
       const option = document.createElement('button');
       option.type = 'button';
