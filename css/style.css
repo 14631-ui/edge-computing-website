@@ -1052,6 +1052,10 @@ html[data-layout='mobile'] nav {
 .language-selector:focus-within .language-menu {
   display: grid;
 }
+.language-selector.selection-made:hover .language-menu,
+.language-selector.selection-made:focus-within .language-menu {
+  display: none;
+}
 .language-option {
   width: 100%;
   padding: 9px 10px;
