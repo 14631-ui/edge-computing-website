@@ -1,5 +1,10 @@
 /* ==Shared stylesheet for all five HTML pages.== */
 
+/* Keep the page hidden until its saved language and layout are applied. */
+html.site-initializing body {
+  visibility: hidden;
+}
+
 /* Element selectors set the default page appearance. */
 
 * {
