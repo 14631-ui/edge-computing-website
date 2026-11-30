@@ -6,17 +6,24 @@
     <title>Edge Computing | Knowledge Check</title>
     <link rel="stylesheet" href="css/style.css" />
     <script>
-      // Apply the saved theme before the page is displayed.
-      ;(function () {
-        const savedTheme = localStorage.getItem('themePreference') || 'light'
-        const systemDark = window.matchMedia(
-          '(prefers-color-scheme: dark)',
-        ).matches
-        const activeTheme =
-          savedTheme === 'system' ? (systemDark ? 'dark' : 'light') : savedTheme
+      // Prevent default content from flashing before saved settings are applied.
+      (function () {
+        const root = document.documentElement;
+        root.classList.add('site-initializing');
 
-        document.documentElement.dataset.theme = activeTheme
-      })()
+        // Apply the saved theme before the first page render.
+        const savedTheme = localStorage.getItem('themePreference') || 'light';
+        const systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        root.dataset.theme = savedTheme === 'system'
+          ? (systemDark ? 'dark' : 'light')
+          : savedTheme;
+
+        // Apply a manually selected layout before the page becomes visible.
+        const savedLayout = localStorage.getItem('layoutPreference');
+        if (savedLayout === 'mobile' || savedLayout === 'desktop') {
+          root.dataset.layout = savedLayout;
+        }
+      })();
     </script>
     <script src="js/language.js" defer></script>
     <script src="js/main.js" defer></script>
