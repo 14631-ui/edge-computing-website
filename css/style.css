@@ -1167,3 +1167,38 @@ html[data-theme='dark'] .theme-aware-illustration text {
 html[data-theme='dark'] .hero-image.theme-aware-illustration {
   filter: drop-shadow(0 0 10px rgba(115, 190, 255, 0.28));
 }
+
+
+/* Match the connected-car illustration to the Knowledge Check dark palette. */
+html[data-theme='dark'] .connected-car-illustration > path:nth-of-type(1) {
+  fill: #263e58;
+  stroke: #55d6d0;
+}
+
+html[data-theme='dark'] .connected-car-illustration > path:nth-of-type(2) {
+  fill: #25434b;
+  stroke: #55d6d0;
+}
+
+html[data-theme='dark'] .connected-car-illustration > g {
+  stroke: #55d6d0;
+}
+
+/* Match the factory-sensors illustration to the Knowledge Check dark palette. */
+html[data-theme='dark'] .factory-sensors-illustration > path:nth-of-type(1) {
+  fill: #3b3454;
+  stroke: #55d6d0;
+}
+
+html[data-theme='dark'] .factory-sensors-illustration > path:nth-of-type(2) {
+  fill: #25434b;
+  stroke: #55d6d0;
+}
+
+html[data-theme='dark'] .factory-sensors-illustration > g rect {
+  fill: #55d6d0;
+}
+
+html[data-theme='dark'] .factory-sensors-illustration > path:nth-of-type(3) {
+  stroke: #55d6d0;
+}
