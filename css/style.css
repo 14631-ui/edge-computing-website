@@ -1131,6 +1131,16 @@ html[data-theme='dark'] .connected-devices-illustration .dark-theme-cloud-box {
   stroke: #55d6d0;
 }
 
+/* Give the central network hub the same dark-blue treatment as the Knowledge Check edge node. */
+html[data-theme='dark'] .connected-devices-illustration .dark-theme-network-circle {
+  fill: #263e58;
+  stroke: #55d6d0;
+}
+
+html[data-theme='dark'] .connected-devices-illustration .dark-theme-network-icon {
+  fill: #55d6d0;
+}
+
 /* Match the three edge-network boxes to the Knowledge Check dark palette. */
 html[data-theme='dark'] .edge-network-illustration > g > rect:nth-of-type(1) {
   fill: #25434b;
