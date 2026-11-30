@@ -1120,6 +1120,17 @@ html[data-theme='dark'] .theme-aware-illustration > rect:first-of-type {
   fill: #1c2a3b;
 }
 
+/* Match the connected-devices boxes to the Knowledge Check diagram's dark palette. */
+html[data-theme='dark'] .connected-devices-illustration .dark-theme-devices-box {
+  fill: #25434b;
+  stroke: #55d6d0;
+}
+
+html[data-theme='dark'] .connected-devices-illustration .dark-theme-cloud-box {
+  fill: #3b3454;
+  stroke: #55d6d0;
+}
+
 /* Keep the six labels inside the three network boxes at their original colours,
    wherever this shared illustration appears. */
 html[data-theme='dark'] .edge-network-illustration > g > text:nth-of-type(1),
