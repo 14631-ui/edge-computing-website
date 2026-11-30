@@ -1,6 +1,11 @@
 /* ==Shared stylesheet for all five HTML pages.== */
 
-/* Base reset and default page styles: box sizing, scrolling, body, images, and links. */
+/* Keep the page hidden until its saved language and layout are applied. */
+html.site-initializing body {
+  visibility: hidden;
+}
+
+/* Element selectors set the default page appearance. */
 
 * {
   box-sizing: border-box;
@@ -31,7 +36,6 @@ a:hover {
   color: #07545c;
 }
 
-/* Shared heading typography and individual heading sizes. */
 h1,
 h2,
 h3 {
@@ -54,7 +58,7 @@ h3 {
   margin-bottom: 8px;
 }
 
-/* Reusable page-width container and shared layout helpers. */
+/* Reusable layout and design classes. */
 
 .container {
   width: min(1120px, 92%);
@@ -115,13 +119,13 @@ nav {
 
   display: flex;
   align-items: center;
-  justify-content: flex-end;
+  justify-content: flex-start;
   flex-wrap: wrap;
-  gap: 5px;
+  gap: 3px;
 }
 
 nav a {
-  padding: 11px 12px;
+  padding: 9px 7px;
   color: #eaf4fb;
   text-decoration: none;
   border-radius: 7px;
@@ -143,7 +147,6 @@ nav a.active {
   background: #42d6c6;
 }
 
-/* Home-page hero layout, introductory text, and supporting image. */
 .hero {
   display: grid;
   grid-template-columns: 1.05fr 0.95fr;
@@ -158,7 +161,6 @@ nav a.active {
   box-shadow: 0 16px 36px rgba(16, 36, 58, 0.12);
 }
 
-/* Small uppercase label used above major page headings. */
 .eyebrow {
   margin: 0 0 12px;
   color: #087e8b;
@@ -178,7 +180,6 @@ nav a.active {
   max-width: 760px;
 }
 
-/* Primary and secondary link/button appearance and hover feedback. */
 .button {
   display: inline-block;
   padding: 12px 20px;
@@ -211,12 +212,10 @@ nav a.active {
   color: #10243a;
 }
 
-/* Vertical spacing for the main content sections. */
 .content-section {
   margin: 30px 0 52px;
 }
 
-/* Highlighted example or important explanatory note. */
 .callout {
   padding: 22px 25px;
   background: #e4f5f3;
@@ -228,7 +227,6 @@ nav a.active {
   margin-bottom: 10px;
 }
 
-/* Responsive grids and reusable information cards. */
 .card-grid {
   display: grid;
   gap: 18px;
@@ -262,7 +260,6 @@ nav a.active {
   letter-spacing: 1px;
 }
 
-/* Two-column content layout used for text beside an illustration. */
 .split-section {
   display: grid;
   grid-template-columns: 1fr 0.8fr;
@@ -308,7 +305,6 @@ nav a.active {
 
 /* General page content. */
 
-/* Shared top spacing for interior pages. */
 .page-content {
   padding-top: 55px;
 }
@@ -316,11 +312,11 @@ nav a.active {
 .wide-diagram {
   width: min(850px, 100%);
   margin: 22px auto 35px;
-  background: #ffffff;
-  border-radius: 14px;
+  background: #f7fbff;
+  border-radius: 20px;
+  overflow: hidden;
 }
 
-/* Numbered instructional steps and comparison-table styling. */
 .steps {
   padding-left: 25px;
 }
@@ -353,7 +349,6 @@ th {
   color: #143b48;
 }
 
-/* Supporting text and status colours used throughout interior pages. */
 .small-note {
   color: #637286;
   font-size: 0.88rem;
@@ -441,7 +436,6 @@ th {
 
 /* Application page. */
 
-/* Application-page list and individual application feature rows. */
 .application-list {
   display: grid;
   gap: 22px;
@@ -459,7 +453,8 @@ th {
   border-radius: 13px;
 }
 
-.application-item img {
+.application-item img,
+.application-item svg {
   width: 100%;
   max-height: 175px;
   object-fit: contain;
@@ -475,7 +470,6 @@ th {
 
 /* Quiz page. */
 
-/* Quiz two-column layout, question form, answer controls, and result area. */
 .quiz-layout {
   display: grid;
   grid-template-columns: 1.1fr 0.9fr;
@@ -543,7 +537,6 @@ input[type='radio'] {
 
 /* Sources page. */
 
-/* Sources-page citation list and readable code snippets. */
 .source-list li {
   margin-bottom: 17px;
 }
@@ -559,7 +552,6 @@ code {
 }
 
 /* Subtle floating home button */
-/* Fixed back-to-top control; JavaScript controls its visibility. */
 #back-to-top {
   position: fixed;
   bottom: 25px;
@@ -617,7 +609,8 @@ code {
     grid-template-columns: 1fr;
   }
 
-  .application-item img {
+  .application-item img,
+.application-item svg {
     max-height: 190px;
   }
 
@@ -654,7 +647,6 @@ code {
 }
 
 /* == Dark theme == */
-/* Overrides the light-theme colours while preserving the same layouts. */
 
 html[data-theme='dark'] body {
   background: #111b29;
@@ -742,7 +734,7 @@ html[data-theme='dark'] .result {
 }
 
 html[data-theme='dark'] #edge-canvas {
-  background: #eaf2f8;
+  background: #172536;
   border-color: #52677d;
 }
 
@@ -752,7 +744,7 @@ html[data-theme='dark'] code {
 }
 
 html[data-theme='dark'] .wide-diagram {
-  background: #eaf2f8;
+  background: #1c2a3b;
 }
 
 html[data-theme='dark'] .positive {
@@ -793,7 +785,6 @@ html[data-theme='dark'] .brand span {
 }
 
 /* == Manual Desktop / Mobile layout selection == */
-/* These data-layout rules let the visitor preview either layout on demand. */
 
 /* Footer layout toggle link */
 .layout-toggle {
@@ -832,7 +823,8 @@ html[data-layout='mobile'] .application-item {
   grid-template-columns: 1fr;
 }
 
-html[data-layout='mobile'] .application-item img {
+html[data-layout='mobile'] .application-item img,
+.application-item svg {
   max-height: 190px;
 }
 
@@ -895,12 +887,14 @@ html[data-layout='mobile'] .theme-label {
     grid-template-columns: 230px 1fr;
   }
 
-  html[data-layout='desktop'] .application-item img {
+  html[data-layout='desktop'] .application-item img,
+.application-item svg {
     max-height: 175px;
   }
 
   html[data-layout='desktop'] nav a {
-    padding: 11px 15px;
+    padding: 8px 7px;
+    font-size: 0.84rem;
   }
 
   html[data-layout='desktop'] .theme-label {
@@ -908,12 +902,12 @@ html[data-layout='mobile'] .theme-label {
   }
 }
 
-/* Theme icon controls: compact buttons, selected state, and keyboard focus. */
+/* Theme icon controls */
 .theme-controls {
   display: flex;
   align-items: center;
-  gap: 5px;
-  margin-left: 8px;
+  gap: 3px;
+  margin-left: 0;
 }
 
 .theme-button {
@@ -952,7 +946,7 @@ html[data-layout='mobile'] .theme-label {
 }
 
 .theme-controls {
-  margin-left: auto;
+  margin-left: 4px;
 }
 
 /* Keep the original select available to JavaScript and assistive technology */
@@ -974,7 +968,7 @@ html[data-layout='mobile'] .theme-label {
   }
 }
 
-/* Responsive sticky header: stacks branding and navigation on narrow screens. */
+/* Responsive sticky header */
 
 @media (max-width: 760px) {
   .header-inner {
@@ -1022,4 +1016,195 @@ html[data-layout='mobile'] nav {
   grid-column: 1;
   grid-row: 3;
   justify-content: flex-start;
+}
+
+
+/* Language selector */
+.language-selector {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  margin-left: auto;
+  z-index: 120;
+}
+.language-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 34px;
+  padding: 6px 10px;
+  border: 1px solid rgba(120, 145, 168, 0.7);
+  border-radius: 6px;
+  background: transparent;
+  color: #eaf4fb;
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.language-globe-icon {
+  width: 19px;
+  height: 19px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex: 0 0 auto;
+}
+.language-trigger:hover,
+.language-trigger:focus-visible {
+  border-color: #42d6c6;
+  color: #42d6c6;
+  outline: none;
+}
+.language-menu {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  display: none;
+  min-width: 0;
+  width: 100%;
+  padding: 3px;
+  border: 1px solid #7891a8;
+  border-radius: 8px;
+  background: #ffffff;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.2);
+}
+.language-selector.open .language-menu {
+  display: grid;
+}
+.language-option {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: 9px 2px;
+  white-space: nowrap;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: #10243a;
+  text-align: left;
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+.language-option:hover,
+.language-option:focus-visible,
+.language-option[aria-checked="true"] {
+  background: #e8f4f3;
+  color: #145b61;
+  outline: none;
+}
+html[data-theme='dark'] .language-menu {
+  background: #1c2a3b;
+  border-color: #52677d;
+}
+html[data-theme='dark'] .language-option {
+  color: #e3edf7;
+}
+html[data-theme='dark'] .language-option:hover,
+html[data-theme='dark'] .language-option:focus-visible,
+html[data-theme='dark'] .language-option[aria-checked="true"] {
+  background: #25434b;
+  color: #8ce9e3;
+}
+@media (max-width: 760px) {
+  .language-selector {
+    margin-left: 0;
+  }
+  .language-menu {
+    left: 0;
+    right: auto;
+  }
+}
+
+/* Keep all four inline SVG illustrations readable in dark theme. */
+html[data-theme='dark'] .theme-aware-illustration > rect:first-of-type {
+  fill: #1c2a3b;
+}
+
+/* Match the connected-devices boxes to the Knowledge Check diagram's dark palette. */
+html[data-theme='dark'] .connected-devices-illustration .dark-theme-devices-box {
+  fill: #25434b;
+  stroke: #55d6d0;
+}
+
+html[data-theme='dark'] .connected-devices-illustration .dark-theme-cloud-box {
+  fill: #3b3454;
+  stroke: #55d6d0;
+}
+
+/* Give the central network hub the same dark-blue treatment as the Knowledge Check edge node. */
+html[data-theme='dark'] .connected-devices-illustration .dark-theme-network-circle {
+  fill: #263e58;
+  stroke: #55d6d0;
+}
+
+html[data-theme='dark'] .connected-devices-illustration .dark-theme-network-icon {
+  fill: #55d6d0;
+}
+
+/* Match the three edge-network boxes to the Knowledge Check dark palette. */
+html[data-theme='dark'] .edge-network-illustration > g > rect:nth-of-type(1) {
+  fill: #25434b;
+  stroke: #55d6d0;
+}
+
+html[data-theme='dark'] .edge-network-illustration > g > rect:nth-of-type(3) {
+  fill: #263e58;
+  stroke: #55d6d0;
+}
+
+html[data-theme='dark'] .edge-network-illustration > g > rect:nth-of-type(5) {
+  fill: #3b3454;
+  stroke: #55d6d0;
+}
+
+/* Keep the remaining SVG labels readable against the dark background. */
+html[data-theme='dark'] .theme-aware-illustration text {
+  fill: #f0f5fb;
+}
+
+
+/* Add a soft dark-theme glow only to illustrations that have a light-theme box shadow. */
+html[data-theme='dark'] .hero-image.theme-aware-illustration {
+  filter: drop-shadow(0 0 10px rgba(115, 190, 255, 0.28));
+}
+
+
+/* Match the connected-car illustration to the Knowledge Check dark palette. */
+html[data-theme='dark'] .connected-car-illustration > path:nth-of-type(1) {
+  fill: #263e58;
+  stroke: #55d6d0;
+}
+
+html[data-theme='dark'] .connected-car-illustration > path:nth-of-type(2) {
+  fill: #25434b;
+  stroke: #55d6d0;
+}
+
+html[data-theme='dark'] .connected-car-illustration > g {
+  stroke: #55d6d0;
+}
+
+/* Match the factory-sensors illustration to the Knowledge Check dark palette. */
+html[data-theme='dark'] .factory-sensors-illustration > path:nth-of-type(1) {
+  fill: #3b3454;
+  stroke: #55d6d0;
+}
+
+html[data-theme='dark'] .factory-sensors-illustration > path:nth-of-type(2) {
+  fill: #25434b;
+  stroke: #55d6d0;
+}
+
+html[data-theme='dark'] .factory-sensors-illustration > g rect {
+  fill: #55d6d0;
+}
+
+html[data-theme='dark'] .factory-sensors-illustration > path:nth-of-type(3) {
+  stroke: #55d6d0;
 }
