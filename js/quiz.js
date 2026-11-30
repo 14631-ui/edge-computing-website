@@ -88,32 +88,54 @@ function drawEdgeDiagram() {
   }
 
   var context = canvas.getContext("2d");
+  var isDark = document.documentElement.dataset.theme === "dark";
+
+  // Use a dark palette when the site theme is dark.
+  var colors = isDark
+    ? {
+        outline: "#55d6d0",
+        devices: "#25434b",
+        edge: "#263e58",
+        cloud: "#3b3454",
+        text: "#f0f5fb",
+        arrows: "#aab9ca",
+        note: "#aab9ca"
+      }
+    : {
+        outline: "#087e8b",
+        devices: "#e4f5f3",
+        edge: "#dceafb",
+        cloud: "#f1e9ff",
+        text: "#14243a",
+        arrows: "#52677c",
+        note: "#53647a"
+      };
 
   // Clear the Canvas before drawing.
   context.clearRect(0, 0, canvas.width, canvas.height);
 
   // Draw the Devices box.
   context.lineWidth = 3;
-  context.strokeStyle = "#087e8b";
-  context.fillStyle = "#e4f5f3";
+  context.strokeStyle = colors.outline;
+  context.fillStyle = colors.devices;
 
   context.fillRect(18, 95, 135, 105);
   context.strokeRect(18, 95, 135, 105);
 
   // Draw the Edge Computer box.
-  context.fillStyle = "#dceafb";
+  context.fillStyle = colors.edge;
 
   context.fillRect(190, 95, 140, 105);
   context.strokeRect(190, 95, 140, 105);
 
   // Draw the Cloud box.
-  context.fillStyle = "#f1e9ff";
+  context.fillStyle = colors.cloud;
 
   context.fillRect(370, 95, 132, 105);
   context.strokeRect(370, 95, 132, 105);
 
   // Add labels inside the boxes.
-  context.fillStyle = "#14243a";
+  context.fillStyle = colors.text;
   context.font = "bold 17px Arial";
   context.textAlign = "center";
 
@@ -133,8 +155,8 @@ function drawEdgeDiagram() {
   context.fillText(t("Storage / analysis"), 436, 165);
 
   // Draw arrows between the boxes.
-  context.strokeStyle = "#52677c";
-  context.fillStyle = "#52677c";
+  context.strokeStyle = colors.arrows;
+  context.fillStyle = colors.arrows;
   context.lineWidth = 3;
 
   drawArrow(context, 155, 147, 184, 147);
@@ -147,7 +169,7 @@ function drawEdgeDiagram() {
   context.fillText(t("A simplified edge computing system"), 260, 43);
 
   context.font = "13px Arial";
-  context.fillStyle = "#53647a";
+  context.fillStyle = colors.note;
 
   context.fillText(
     t("Some data is processed near where it is created."),
@@ -191,6 +213,11 @@ function drawArrow(ctx, startX, startY, endX, endY) {
 window.siteLanguageChanged = function () {
   drawEdgeDiagram();
   if (lastQuizScore !== null) displayQuizResult(lastQuizScore);
+};
+
+// Redraw the Canvas whenever the site theme changes.
+window.siteThemeChanged = function () {
+  drawEdgeDiagram();
 };
 
 // Draw the diagram after the page elements have loaded.
