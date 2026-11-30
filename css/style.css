@@ -1140,7 +1140,7 @@ html[data-theme='dark'] .theme-aware-illustration text {
 }
 
 
-/* Replace the light-theme shadow with a soft glow around illustrations in dark theme. */
-html[data-theme='dark'] .theme-aware-illustration {
+/* Add a soft dark-theme glow only to illustrations that have a light-theme box shadow. */
+html[data-theme='dark'] .hero-image.theme-aware-illustration {
   filter: drop-shadow(0 0 10px rgba(115, 190, 255, 0.28));
 }
