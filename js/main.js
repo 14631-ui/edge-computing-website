@@ -18,6 +18,11 @@ function applyTheme(preference) {
 
   document.documentElement.dataset.theme = activeTheme;
 
+  // Let page-specific graphics redraw using the newly selected theme.
+  if (typeof window.siteThemeChanged === 'function') {
+    window.siteThemeChanged();
+  }
+
   if (themeSelect) {
     themeSelect.value = preference;
   }
@@ -69,8 +74,9 @@ function applyLayout(preference) {
   if (layoutToggle) {
     const currentLayout = preference || getAutomaticLayout();
 
-    layoutToggle.textContent =
-      currentLayout === 'mobile' ? 'Desktop view' : 'Mobile view';
+    layoutToggle.textContent = window.siteTranslate
+      ? window.siteTranslate(currentLayout === 'mobile' ? 'Desktop view' : 'Mobile view')
+      : (currentLayout === 'mobile' ? 'Desktop view' : 'Mobile view');
   }
 }
 
@@ -99,7 +105,10 @@ mobileScreen.addEventListener('change', function () {
 });
 
 // Reapply saved theme and layout when returning through browser history
-window.addEventListener('pageshow', function () {
+window.addEventListener('pageshow', function (event) {
+  // A normal page load is already initialized above. Only restore after a BFCache return.
+  if (!event.persisted) return;
+
   // Restore the saved theme
   const storedTheme = localStorage.getItem(themePreferenceKey);
 
@@ -138,7 +147,9 @@ if (loadVideoButton) {
 
     iframe.src = 'https://www.youtube.com/embed/cEOUeItHDdo?autoplay=1&controls=1&rel=0';
 
-    iframe.title = 'IBM Technology: What Is Edge Computing?';
+    iframe.title = window.siteTranslate
+      ? window.siteTranslate('IBM Technology: What Is Edge Computing?')
+      : 'IBM Technology: What Is Edge Computing?';
     iframe.width = '560';
     iframe.height = '315';
 
@@ -207,3 +218,7 @@ if (backToTop) {
 
   updateButtons();
 })();
+
+
+// Reveal the page only after language, theme, layout, and selector states are initialized.
+document.documentElement.classList.remove('site-initializing');
