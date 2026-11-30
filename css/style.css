@@ -1120,6 +1120,20 @@ html[data-theme='dark'] .theme-aware-illustration > rect:first-of-type {
   fill: #1c2a3b;
 }
 
+/* Keep the six labels inside the three network boxes at their original colours. */
+html[data-theme='dark'] .wide-diagram.theme-aware-illustration > g > text:nth-of-type(1),
+html[data-theme='dark'] .wide-diagram.theme-aware-illustration > g > text:nth-of-type(3),
+html[data-theme='dark'] .wide-diagram.theme-aware-illustration > g > text:nth-of-type(5) {
+  fill: #14243a;
+}
+
+html[data-theme='dark'] .wide-diagram.theme-aware-illustration > g > text:nth-of-type(2),
+html[data-theme='dark'] .wide-diagram.theme-aware-illustration > g > text:nth-of-type(4),
+html[data-theme='dark'] .wide-diagram.theme-aware-illustration > g > text:nth-of-type(6) {
+  fill: #53647a;
+}
+
+/* Keep the remaining SVG labels readable against the dark background. */
 html[data-theme='dark'] .theme-aware-illustration text {
   fill: #f0f5fb;
 }
