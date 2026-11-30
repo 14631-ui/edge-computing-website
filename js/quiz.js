@@ -162,8 +162,8 @@ function drawEdgeDiagram() {
   drawArrow(context, 155, 147, 184, 147);
   drawArrow(context, 332, 147, 364, 147);
 
-  // Add a title and explanatory note.
-  context.fillStyle = "#14243a";
+  // Add a title and explanatory note using the active theme's text colour.
+  context.fillStyle = colors.text;
   context.font = "bold 19px Arial";
 
   context.fillText(t("A simplified edge computing system"), 260, 43);
