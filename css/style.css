@@ -1115,11 +1115,11 @@ html[data-theme='dark'] .language-option[aria-checked="true"] {
   }
 }
 
-/* Keep the four inline application illustrations readable in dark theme. */
-html[data-theme='dark'] .application-item svg > rect:first-of-type {
+/* Keep all four inline SVG illustrations readable in dark theme. */
+html[data-theme='dark'] .theme-aware-illustration > rect:first-of-type {
   fill: #1c2a3b;
 }
 
-html[data-theme='dark'] .application-item svg text {
+html[data-theme='dark'] .theme-aware-illustration text {
   fill: #f0f5fb;
 }
