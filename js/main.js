@@ -18,6 +18,11 @@ function applyTheme(preference) {
 
   document.documentElement.dataset.theme = activeTheme;
 
+  // Let page-specific graphics redraw using the newly selected theme.
+  if (typeof window.siteThemeChanged === 'function') {
+    window.siteThemeChanged();
+  }
+
   if (themeSelect) {
     themeSelect.value = preference;
   }
