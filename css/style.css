@@ -307,8 +307,9 @@ nav a.active {
 .wide-diagram {
   width: min(850px, 100%);
   margin: 22px auto 35px;
-  background: #ffffff;
-  border-radius: 14px;
+  background: #f7fbff;
+  border-radius: 20px;
+  overflow: hidden;
 }
 
 .steps {
@@ -738,7 +739,7 @@ html[data-theme='dark'] code {
 }
 
 html[data-theme='dark'] .wide-diagram {
-  background: #eaf2f8;
+  background: #1c2a3b;
 }
 
 html[data-theme='dark'] .positive {
