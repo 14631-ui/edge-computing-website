@@ -910,6 +910,16 @@
     window.siteTranslate = translated;
     applyLanguage(currentLanguage);
   }
+  // Reapply the latest saved language when the browser restores this page from its
+  // back-forward cache. The cached DOM may otherwise show an older language.
+  window.addEventListener('pageshow', event => {
+    if (!event.persisted) return;
+    const savedLanguage = localStorage.getItem(storageKey);
+    if (languages.some(language => language.code === savedLanguage)) {
+      applyLanguage(savedLanguage);
+    }
+  });
+
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
 })();
