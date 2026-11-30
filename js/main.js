@@ -105,7 +105,10 @@ mobileScreen.addEventListener('change', function () {
 });
 
 // Reapply saved theme and layout when returning through browser history
-window.addEventListener('pageshow', function () {
+window.addEventListener('pageshow', function (event) {
+  // A normal page load is already initialized above. Only restore after a BFCache return.
+  if (!event.persisted) return;
+
   // Restore the saved theme
   const storedTheme = localStorage.getItem(themePreferenceKey);
 
@@ -215,3 +218,7 @@ if (backToTop) {
 
   updateButtons();
 })();
+
+
+// Reveal the page only after language, theme, layout, and selector states are initialized.
+document.documentElement.classList.remove('site-initializing');
