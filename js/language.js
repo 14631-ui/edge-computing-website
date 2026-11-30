@@ -883,6 +883,7 @@
         const svg = document.importNode(sourceSvg, true);
         svg.classList.add('theme-aware-illustration');
         if (filename === 'edge-network.svg') svg.classList.add('edge-network-illustration');
+        if (filename === 'connected-devices.svg') svg.classList.add('connected-devices-illustration');
         if (image.className) svg.classList.add(...image.className.split(/\s+/).filter(Boolean));
         if (image.id) svg.id = image.id;
         if (image.getAttribute('style')) svg.setAttribute('style', image.getAttribute('style'));
