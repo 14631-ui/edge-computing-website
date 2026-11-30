@@ -1121,5 +1121,5 @@ html[data-theme='dark'] .theme-aware-illustration > rect:first-of-type {
 }
 
 html[data-theme='dark'] .theme-aware-illustration text {
-  fill: #f0f5fb !important;
+  fill: #f0f5fb;
 }
