@@ -1114,3 +1114,12 @@ html[data-theme='dark'] .language-option[aria-checked="true"] {
     right: auto;
   }
 }
+
+/* Keep the four inline application illustrations readable in dark theme. */
+html[data-theme='dark'] .application-item svg > rect:first-of-type {
+  fill: #1c2a3b;
+}
+
+html[data-theme='dark'] .application-item svg text {
+  fill: #f0f5fb;
+}
