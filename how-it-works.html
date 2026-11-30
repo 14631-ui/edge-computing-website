@@ -6,22 +6,29 @@
     <title>Edge Computing | How It Works</title>
     <link rel="stylesheet" href="css/style.css" />
     <script>
-      // Apply the saved theme before the page is displayed.
-      ;(function () {
-        const savedTheme = localStorage.getItem('themePreference') || 'light'
-        const systemDark = window.matchMedia(
-          '(prefers-color-scheme: dark)',
-        ).matches
-        const activeTheme =
-          savedTheme === 'system' ? (systemDark ? 'dark' : 'light') : savedTheme
+      // Prevent default content from flashing before saved settings are applied.
+      (function () {
+        const root = document.documentElement;
+        root.classList.add('site-initializing');
 
-        document.documentElement.dataset.theme = activeTheme
-      })()
+        // Apply the saved theme before the first page render.
+        const savedTheme = localStorage.getItem('themePreference') || 'light';
+        const systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        root.dataset.theme = savedTheme === 'system'
+          ? (systemDark ? 'dark' : 'light')
+          : savedTheme;
+
+        // Apply a manually selected layout before the page becomes visible.
+        const savedLayout = localStorage.getItem('layoutPreference');
+        if (savedLayout === 'mobile' || savedLayout === 'desktop') {
+          root.dataset.layout = savedLayout;
+        }
+      })();
     </script>
+    <script src="js/language.js" defer></script>
     <script src="js/main.js" defer></script>
   </head>
   <body>
-    <!-- Shared site header and navigation -->
     <header class="site-header">
       <div class="header-inner">
         <a class="brand" href="index.html">EDGE<span>COMPUTING</span></a>
@@ -33,7 +40,6 @@
           <a href="applications.html">Applications</a>
           <a href="quiz.html">Knowledge Check</a>
           <a href="sources.html">Sources</a>
-          <!-- Theme selection controls -->
           <div
             class="theme-controls"
             role="group"
@@ -84,7 +90,6 @@
       </div>
     </header>
 
-    <!-- Main content: introduction to the edge-computing process -->
     <main class="container page-content">
       <p class="eyebrow">THE PROCESS</p>
       <h1>How edge computing works</h1>
@@ -94,7 +99,6 @@
         people that need the results.
       </p>
 
-      <!-- Three-step explanation and network diagram -->
       <section class="content-section">
         <img
           class="wide-diagram"
@@ -125,7 +129,6 @@
         </ol>
       </section>
 
-      <!-- Embedded educational video -->
       <section class="content-section">
         <h2>Watch: What Is Edge Computing?</h2>
 
@@ -154,7 +157,6 @@
         </p>
       </section>
 
-      <!-- Comparison table: edge computing and cloud computing -->
       <section class="content-section">
         <h2>Edge computing compared with cloud computing</h2>
 
@@ -202,7 +204,6 @@
         </p>
       </section>
 
-      <!-- Summary of benefits and implementation challenges -->
       <section class="content-section">
         <h2>Benefits and challenges</h2>
 
@@ -230,7 +231,6 @@
       </section>
     </main>
 
-    <!-- Shared site footer and page links -->
     <footer class="site-footer">
       <div class="container footer-inner">
         <p>ICS3UZ Summative Website · Edge Computing</p>
@@ -240,7 +240,6 @@
         <p><a href="sources.html">View research sources</a></p>
       </div>
     </footer>
-    <!-- Back-to-top button -->
     <button
       id="back-to-top"
       onclick="window.scrollTo({ top: 0, behavior: 'smooth' })"
