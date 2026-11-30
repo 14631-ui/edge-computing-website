@@ -909,8 +909,6 @@
     buildSelector();
     window.siteTranslate = translated;
     applyLanguage(currentLanguage);
-    // Reveal the page only after its saved language has been applied.
-    document.documentElement.classList.remove('site-initializing');
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
